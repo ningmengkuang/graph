@@ -89,7 +89,10 @@
 - ✅ 已 `git add -A`：**35 个文件**入库，`theory_demo/` 与 `refs/` 一个都没进去（待本人确认后再 `git commit`）。
 - ✅ `test_all.ps1`：一条命令编译并运行 `tools/sssp_verify`、`tools/mst_verify`，实测 **18 s**、`checks=13482 + 917, failures=0`、退出码 0。
 - ✅ `README.md` 骨架：构建/测试命令、文件表、**接口表（含状态与课本章节）**、已知限制、出处声明（自研 / 按论文实现 / 参考实现改写三类）。
-- ⏳ 未做：`git commit` 与首次 `git push`（按 `AGENT.md` 的隐私约定，等本人确认）。
+- ✅ 提交并推送：`f683d08` → `origin/main`（https://github.com/ningmengkuang/graph）。**远端原本只有 4 个文件**（`README.md`、`graph.cpp`、`graph.h`、顶层 `Code Style Standard.md`）共 6 个提交，故按"本地提交叠在远端历史之上"处理（线性历史，未强推）；顶层 `Code Style Standard.md` 以重命名方式移入 `doc/`。
+- ✅ 隐私核对：远端 40 个文件里 `theory_demo/`、`refs/`、`*.pdf`、`*.docx`、`__pycache__/`、`.venv/`、`build/` 均为 0 个。
+
+> M0 结论：**一条命令（`powershell -ExecutionPolicy Bypass -File test_all.ps1`）18 s 内跑完 14399 项检查、退出码 0，且首次 push 已通** —— DDL 相关的最大不确定性已经消除。下一步进入 M1（有向建图入口 + 模板头文件化 + 自研 LR 判定搬进库）。
 
 > 顺带清理（M1 内完成，不改行为）：把 `graph.cpp` 里的 `#define OFFLINE_TEST` / `#define NDEBUG` 移到构建脚本的编译选项，否则测试永远跑在 `NDEBUG` 下、断言全失效；`planarity_test_ht()` 的 `-Wreturn-type` 警告必须清零（`Code Style Standard.md` 的 `-Wall -Wextra` 基线要求"不引入新警告"）。
 

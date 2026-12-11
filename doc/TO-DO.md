@@ -89,7 +89,8 @@
 - ✅ 已 `git add -A`：**35 个文件**入库，`theory_demo/` 与 `refs/` 一个都没进去（待本人确认后再 `git commit`）。
 - ✅ `test_all.ps1`：一条命令编译并运行 `tools/sssp_verify`、`tools/mst_verify`，实测 **18 s**、`checks=13482 + 917, failures=0`、退出码 0。
 - ✅ `README.md` 骨架：构建/测试命令、文件表、**接口表（含状态与课本章节）**、已知限制、出处声明（自研 / 按论文实现 / 参考实现改写三类）。
-- ✅ 提交并推送：`f683d08` → `origin/main`（https://github.com/ningmengkuang/graph）。**远端原本只有 4 个文件**（`README.md`、`graph.cpp`、`graph.h`、顶层 `Code Style Standard.md`）共 6 个提交，故按"本地提交叠在远端历史之上"处理（线性历史，未强推）；顶层 `Code Style Standard.md` 以重命名方式移入 `doc/`。
+- ✅ 提交并推送：`1af6ead` → `origin/main`（https://github.com/ningmengkuang/graph）。**远端原本只有 4 个文件**（`README.md`、`graph.cpp`、`graph.h`、顶层 `Code Style Standard.md`）共 6 个提交，故按"本地提交叠在远端历史之上"处理（线性历史）；顶层 `Code Style Standard.md` 以重命名方式移入 `doc/`。
+- ✅ 隐私处置（2026-12-11）：首次提交时作者邮箱误用学校邮箱（含学号），且该邮箱在此前 6 个网页提交里已公开。已对 `graph`（8 个提交）与 `DLCO-verilog`（2 个提交）重写 author/committer 为 `242534822+ningmengkuang@users.noreply.github.com`（保留原始日期），本地与全局 `user.email` 一并改掉，旧对象已 `reflog expire` + `gc --prune=now` 清除；两个仓库均强推。**因此上一条的 SHA 已变**：`f683d08`→`1af6ead`，`5d4ffe6`→`a991a04`。2026-12-11 之前的历史公开期无法回收（第三方归档如 GH Archive 可能留有记录）。
 - ✅ 隐私核对：远端 40 个文件里 `theory_demo/`、`refs/`、`*.pdf`、`*.docx`、`__pycache__/`、`.venv/`、`build/` 均为 0 个。
 
 > M0 结论：**一条命令（`powershell -ExecutionPolicy Bypass -File test_all.ps1`）18 s 内跑完 14399 项检查、退出码 0，且首次 push 已通** —— DDL 相关的最大不确定性已经消除。下一步进入 M1（有向建图入口 + 模板头文件化 + 自研 LR 判定搬进库）。
